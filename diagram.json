@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Leon Dawson",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -57.3, "left": -226.2, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 36.4, "left": 163.2, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 213.9, "left": -242.6, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo2", "top": 170.8, "left": 163.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "dht1:VCC", "red", [ "h-139.01", "v67.2", "h-76.8" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp:14", "green", [ "v0" ] ],
+    [ "esp:GND.2", "servo1:GND", "black", [ "h38.4", "v57.6" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-28.8", "v192.1", "h-134.55" ] ],
+    [ "servo1:PWM", "esp:18", "green", [ "h0" ] ],
+    [ "gas1:VCC", "esp:5V", "red", [ "h0" ] ],
+    [ "gas1:GND", "esp:GND.1", "black", [ "h38.4", "v-96.8" ] ],
+    [ "servo2:GND", "esp:GND.2", "black", [ "h-48", "v-192" ] ],
+    [ "servo2:V+", "esp:5V", "red", [ "h-19.2", "v38.5", "h-144.15" ] ],
+    [ "esp:5", "servo2:PWM", "green", [ "h28.8", "v124.8" ] ],
+    [ "gas1:DOUT", "esp:D2", "green", [ "h67.2", "v-67.5" ] ]
+  ],
+  "dependencies": {}
+}

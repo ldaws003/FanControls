@@ -4,10 +4,36 @@
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
-    { "type": "wokwi-dht22", "id": "dht1", "top": -57.3, "left": -226.2, "attrs": {} },
-    { "type": "wokwi-servo", "id": "servo1", "top": 36.4, "left": 163.2, "attrs": {} },
-    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 213.9, "left": -242.6, "attrs": {} },
-    { "type": "wokwi-servo", "id": "servo2", "top": 170.8, "left": 163.2, "attrs": {} }
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -57.3,
+      "left": -226.2,
+      "attrs": { "temperature": "-40", "humidity": "0" }
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "gas1",
+      "top": 213.9,
+      "left": -242.6,
+      "attrs": { "threshold": "4.4" }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": -26.27,
+      "left": 208.89,
+      "rotate": 90,
+      "attrs": { "size": "17", "arrow": "orange" }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper2",
+      "top": 175.33,
+      "left": 247.29,
+      "rotate": 90,
+      "attrs": { "size": "17", "arrow": "orange" }
+    }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
@@ -15,15 +41,17 @@
     [ "esp:3V3", "dht1:VCC", "red", [ "h-139.01", "v67.2", "h-76.8" ] ],
     [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
     [ "dht1:SDA", "esp:14", "green", [ "v0" ] ],
-    [ "esp:GND.2", "servo1:GND", "black", [ "h38.4", "v57.6" ] ],
-    [ "servo1:V+", "esp:5V", "red", [ "h-28.8", "v192.1", "h-134.55" ] ],
-    [ "servo1:PWM", "esp:18", "green", [ "h0" ] ],
     [ "gas1:VCC", "esp:5V", "red", [ "h0" ] ],
     [ "gas1:GND", "esp:GND.1", "black", [ "h38.4", "v-96.8" ] ],
-    [ "servo2:GND", "esp:GND.2", "black", [ "h-48", "v-192" ] ],
-    [ "servo2:V+", "esp:5V", "red", [ "h-19.2", "v38.5", "h-144.15" ] ],
-    [ "esp:5", "servo2:PWM", "green", [ "h28.8", "v124.8" ] ],
-    [ "gas1:DOUT", "esp:D2", "green", [ "h67.2", "v-67.5" ] ]
+    [ "gas1:DOUT", "esp:27", "green", [ "h67.2", "v-67.5" ] ],
+    [ "stepper1:A-", "esp:23", "green", [ "h-28.8", "v-9.6" ] ],
+    [ "stepper1:A+", "esp:22", "green", [ "h-38.4", "v-9.6" ] ],
+    [ "esp:21", "stepper1:B+", "green", [ "h67.2", "v-9.6" ] ],
+    [ "esp:19", "stepper1:B-", "green", [ "h38.4", "v-9.6", "h38.4", "v-9.59" ] ],
+    [ "esp:16", "stepper2:A-", "green", [ "h76.8", "v115.2" ] ],
+    [ "stepper2:A+", "esp:17", "green", [ "h-76.8", "v115.2" ] ],
+    [ "esp:18", "stepper2:B+", "green", [ "h57.6", "v163.2" ] ],
+    [ "stepper2:B-", "esp:25", "green", [ "h-96", "v-0.01", "h-201.6", "v-172.8" ] ]
   ],
   "dependencies": {}
 }

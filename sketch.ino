@@ -136,15 +136,15 @@ void fanTask(void *parameter) {
       case 2:
 
         // Fan 1 runs faster
-        fan1.setSpeed(80);
-        fan1.step(1);
+        fan1.setSpeed(90);
+        fan1.step(2);
         break;
 
       case 3:
 
         // Both fans active
-        fan1.setSpeed(80);
-        fan1.step(1);
+        fan1.setSpeed(90);
+        fan1.step(2);
         fan2.step(1);
 
         break;
